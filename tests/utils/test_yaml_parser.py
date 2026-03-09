@@ -40,11 +40,11 @@ expects = [
     },
     {
         # yaml.load("no need test") is a flag about skipping it because it to different to maintainer
-        "java_gateway": yaml.load("no need test"),
-        "java_gateway.auth_token": (TOKEN, "new-token"),
-        "java_gateway.address": ("127.0.0.1", "127.1.1.1"),
-        "java_gateway.port": (25333, 25555),
-        "java_gateway.auto_convert": (True, False),
+        "rest_gateway": yaml.load("no need test"),
+        "rest_gateway.auth_token": (TOKEN, "new-token"),
+        "rest_gateway.address": ("127.0.0.1", "127.1.1.1"),
+        "rest_gateway.port": (25333, 25555),
+        "rest_gateway.auto_convert": (True, False),
         "default": yaml.load("no need test"),
         "default.user": yaml.load("no need test"),
         "default.user.name": ("userPythonGateway", "userPythonGatewayEdit"),

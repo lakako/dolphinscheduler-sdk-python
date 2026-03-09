@@ -20,7 +20,7 @@
 from __future__ import annotations
 
 from pydolphinscheduler import configuration
-from pydolphinscheduler.java_gateway import gateway
+from pydolphinscheduler.rest_gateway import gateway
 from pydolphinscheduler.models import BaseSide, Tenant
 
 
@@ -39,22 +39,28 @@ class User(BaseSide):
 
     def __init__(
         self,
-        name: str,
-        password: str | None = configuration.USER_PASSWORD,
-        email: str | None = configuration.USER_EMAIL,
-        phone: str | None = configuration.USER_PHONE,
-        tenant: str | None = configuration.USER_TENANT,
+        name: str | None = None,
+        password: str | None = None,
+        email: str | None = None,
+        phone: str | None = None,
+        tenant: str | None = None,
         queue: str | None = configuration.WORKFLOW_QUEUE,
-        status: int | None = configuration.USER_STATE,
+        status: int | None = None,
     ):
+        if any(x is None for x in [name, email, phone, tenant, status]):
+            user_info = gateway.get_user_info()
+        else:
+            user_info = {}
+
+        name = name or user_info.get("userName")
         super().__init__(name)
         self.user_id: int | None = None
-        self.password = password
-        self.email = email
-        self.phone = phone
-        self.tenant = tenant
+        self.password = password or "dolphinscheduler123"
+        self.email = email or user_info.get("email")
+        self.phone = phone or user_info.get("phone")
+        self.tenant = tenant or user_info.get("tenantCode")
         self.queue = queue
-        self.status = status
+        self.status = status if status is not None else user_info.get("state", 1)
 
     def create_tenant_if_not_exists(self) -> None:
         """Create tenant object."""
@@ -74,7 +80,7 @@ class User(BaseSide):
             self.queue,
             self.status,
         )
-        self.user_id = user.getId()
+        self.user_id = user.get("id")
         # TODO recover result checker
         # gateway_result_checker(result, None)
 
@@ -84,15 +90,15 @@ class User(BaseSide):
         user = gateway.query_user(user_id)
         if user is None:
             return cls("")
-        user_id = user.getId()
+        user_id = user.get("id")
         user = cls(
-            name=user.getUserName(),
-            password=user.getUserPassword(),
-            email=user.getEmail(),
-            phone=user.getPhone(),
-            tenant=user.getTenantCode(),
-            queue=user.getQueueName(),
-            status=user.getState(),
+            name=user.get("userName"),
+            password=user.get("userPassword"),
+            email=user.get("email"),
+            phone=user.get("phone"),
+            tenant=user.get("tenantCode"),
+            queue=user.get("queueName"),
+            status=user.get("state"),
         )
         user.user_id = user_id
         return user
@@ -116,13 +122,13 @@ class User(BaseSide):
             queue,
             status,
         )
-        self.user_id = user.getId()
-        self.name = user.getUserName()
-        self.password = user.getUserPassword()
-        self.email = user.getEmail()
-        self.phone = user.getPhone()
-        self.queue = user.getQueueName()
-        self.status = user.getState()
+        self.user_id = user.get("id")
+        self.name = user.get("userName")
+        self.password = user.get("userPassword")
+        self.email = user.get("email")
+        self.phone = user.get("phone")
+        self.queue = user.get("queueName")
+        self.status = user.get("state")
 
     def delete(self) -> None:
         """Delete User."""

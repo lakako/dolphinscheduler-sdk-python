@@ -15,36 +15,18 @@
 # specific language governing permissions and limitations
 # under the License.
 
-# Setting about Java gateway server
-java_gateway:
-  # Authentication token for connection from python api to python gateway server. Should be changed the default value
+# Setting about API
+api:
+  # Authentication token for connection to DolphinScheduler REST API server. Should be changed the default value
   # when you deploy in public network.
   auth_token: jwUDzpLsNKEFER4*a8gruBH_GsAurNxU7A@Xc
 
-  # The address of Python gateway server start. Set its value to `0.0.0.0` if your Python API run in different
-  # between Python gateway server. It could be be specific to other address like `127.0.0.1` or `localhost`
-  address: 127.0.0.1
-
-  # The port of Python gateway server start. Define which port you could connect to Python gateway server from
-  # Python API models.
-  port: 25333
-
-  # Whether automatically convert Python objects to Java Objects. Default value is ``True``. There is some
-  # performance lost when set to ``True`` but for now pydolphinscheduler do not handle the convert issue between
-  # java and Python, mark it as TODO item in the future.
-  auto_convert: true
+  # The base URL of DolphinScheduler REST API server
+  base_url: 127.0.0.1:12345
 
 # Setting about dolphinscheduler default value, will use the value set below if property do not set, which
-# including ``user``, ``workflow`` 
+# including ``workflow`` 
 default:
-  # Default value for dolphinscheduler's user object
-  user:
-    name: userPythonGateway
-    password: userPythonGateway
-    email: userPythonGateway@dolphinscheduler.com
-    tenant: tenant_pydolphin
-    phone: 11111111111
-    state: 1
   # Default value for dolphinscheduler's workflow object
   workflow:
     project: project-pydolphin

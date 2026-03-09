@@ -1,0 +1,80 @@
+[project]
+name = "apache-dolphinscheduler"
+dynamic = ["version"]
+description = "pydolphinscheduler is Apache DolphinScheduler Python API."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Apache Software Foundation", email = "dev@dolphinscheduler.apache.org" }
+]
+dependencies = [
+    "boto3>=1.23.10",
+    "oss2>=2.16.0",
+    "python-gitlab>=2.10.1",
+    "click>=8.0.0",
+    "ruamel.yaml",
+    "stmdency>=0.0.2",
+    "packaging>=21.3",
+    "requests>=2.25.0",
+]
+
+[project.urls]
+Homepage = "https://dolphinscheduler.apache.org/python/main/index.html"
+Documentation = "https://dolphinscheduler.apache.org/python/main/index.html"
+Source = "https://github.com/apache/dolphinscheduler-sdk-python"
+"Issue Tracker" = "https://github.com/apache/dolphinscheduler-sdk-python/issues"
+Twitter = "https://twitter.com/dolphinschedule"
+
+[project.scripts]
+pydolphinscheduler = "pydolphinscheduler.cli.commands:cli"
+
+[project.optional-dependencies]
+build = [
+    "build",
+    "setuptools>=42",
+    "wheel",
+]
+test = [
+    "pytest>=6.2",
+    "freezegun>=1.1",
+    "coverage>=6.1",
+    "pytest-cov>=3.0",
+    "docker>=5.0.3",
+]
+style = [
+    "black>=22.8",
+    "ruff>=0.3",
+]
+doc = [
+    "sphinx>=4.3",
+    "sphinx_rtd_theme>=1.0",
+    "sphinx-click>=3.0",
+    "sphinx-inline-tabs",
+    "sphinx-copybutton>=0.4.0",
+    "sphinx-multiversion @ git+https://github.com/Holzhaus/sphinx-multiversion.git",
+    "sphinx-github-changelog",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/pydolphinscheduler/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydolphinscheduler"]
+
+[dependency-groups]
+dev = [
+    "pytest>=6.2",
+    "freezegun>=1.1",
+    "coverage>=6.1",
+    "pytest-cov>=3.0",
+    "docker>=5.0.3",
+    "black>=22.8",
+    "ruff>=0.3",
+]
+[tool.hatch.metadata]
+allow-direct-references = true

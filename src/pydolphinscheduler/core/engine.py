@@ -19,11 +19,9 @@
 
 from __future__ import annotations
 
-from py4j.protocol import Py4JJavaError
-
 from pydolphinscheduler.core.task import BatchTask
-from pydolphinscheduler.exceptions import PyDSParamException
-from pydolphinscheduler.java_gateway import gateway
+from pydolphinscheduler.exceptions import PyDSParamException, PyDSRestGatewayException
+from pydolphinscheduler.rest_gateway import gateway
 
 
 class ProgramType(str):
@@ -66,9 +64,8 @@ class Engine(BatchTask):
                 self._resource = gateway.get_resources_file_info(
                     program_type, main_package
                 )
-            # Handler source do not exists error, for now we just terminate the process.
-            except Py4JJavaError as ex:
-                raise PyDSParamException(str(ex.java_exception))
+            except PyDSRestGatewayException as ex:
+                raise PyDSParamException(str(ex))
             return self._resource
 
     def get_jar_id(self) -> int:

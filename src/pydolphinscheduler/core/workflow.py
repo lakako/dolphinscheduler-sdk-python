@@ -28,7 +28,7 @@ from pydolphinscheduler.constants import Symbol, TaskType
 from pydolphinscheduler.core.resource import Resource
 from pydolphinscheduler.core.resource_plugin import ResourcePlugin
 from pydolphinscheduler.exceptions import PyDSParamException, PyDSTaskNoFoundException
-from pydolphinscheduler.java_gateway import gateway
+from pydolphinscheduler.rest_gateway import gateway
 from pydolphinscheduler.models import Base, Project, User
 from pydolphinscheduler.utils.date import (
     MAX_DATETIME,

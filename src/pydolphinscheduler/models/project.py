@@ -20,7 +20,7 @@
 from __future__ import annotations
 
 from pydolphinscheduler import configuration
-from pydolphinscheduler.java_gateway import gateway
+from pydolphinscheduler.rest_gateway import gateway
 from pydolphinscheduler.models import BaseSide
 
 
@@ -36,37 +36,41 @@ class Project(BaseSide):
         super().__init__(name, description)
         self.code = code
 
-    def create_if_not_exists(self, user=configuration.USER_NAME) -> None:
+    def create_if_not_exists(self, user=None) -> None:
         """Create Project if not exists."""
+        user = user or gateway.get_user_info().get("userName")
         gateway.create_or_grant_project(user, self.name, self.description)
         # TODO recover result checker
         # gateway_result_checker(result, None)
 
     @classmethod
-    def get_project_by_name(cls, user=configuration.USER_NAME, name=None) -> Project:
+    def get_project_by_name(cls, user=None, name=None) -> Project:
         """Get Project by name."""
+        user = user or gateway.get_user_info().get("userName")
         project = gateway.query_project_by_name(user, name)
         if project is None:
             return cls()
         return cls(
-            name=project.getName(),
-            description=project.getDescription(),
-            code=project.getCode(),
+            name=project.get("name"),
+            description=project.get("description"),
+            code=project.get("code"),
         )
 
     def update(
         self,
-        user=configuration.USER_NAME,
+        user=None,
         project_code=None,
         project_name=None,
         description=None,
     ) -> None:
         """Update Project."""
+        user = user or gateway.get_user_info().get("userName")
         gateway.update_project(user, project_code, project_name, description)
         self.name = project_name
         self.description = description
 
-    def delete(self, user=configuration.USER_NAME) -> None:
+    def delete(self, user=None) -> None:
         """Delete Project."""
+        user = user or gateway.get_user_info().get("userName")
         gateway.delete_project(user, self.code)
         self.delete_all()

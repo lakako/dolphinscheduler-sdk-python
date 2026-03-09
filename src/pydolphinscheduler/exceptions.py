@@ -30,7 +30,7 @@ class PyDSTaskNoFoundException(PyDSBaseException):
     """Exception for pydolphinscheduler workflow task no found error."""
 
 
-class PyDSJavaGatewayException(PyDSBaseException):
+class PyDSRestGatewayException(PyDSBaseException):
     """Exception for pydolphinscheduler Java gateway error."""
 
 

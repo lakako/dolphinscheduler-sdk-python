@@ -20,7 +20,7 @@
 from __future__ import annotations
 
 from pydolphinscheduler import configuration
-from pydolphinscheduler.java_gateway import gateway
+from pydolphinscheduler.rest_gateway import gateway
 from pydolphinscheduler.models import BaseSide
 
 
@@ -29,13 +29,14 @@ class Tenant(BaseSide):
 
     def __init__(
         self,
-        name: str = configuration.USER_TENANT,
+        name: str | None = None,
         queue: str = configuration.WORKFLOW_QUEUE,
         description: str | None = None,
         tenant_id: int | None = None,
         code: str | None = None,
         user_name: str | None = None,
     ):
+        name = name or gateway.get_user_info().get("tenantCode")
         super().__init__(name, description)
         self.tenant_id = tenant_id
         self.queue = queue
@@ -43,12 +44,13 @@ class Tenant(BaseSide):
         self.user_name = user_name
 
     def create_if_not_exists(
-        self, queue_name: str, user=configuration.USER_NAME
+        self, queue_name: str, user=None
     ) -> None:
         """Create Tenant if not exists."""
+        # Note: if tenant API endpoint accepts 'user' proxy, map it correctly. The REST mapping implies create_tenant(tenantCode, queue, description) usually. 
         tenant = gateway.create_tenant(self.name, queue_name, self.description)
-        self.tenant_id = tenant.getId()
-        self.code = tenant.getTenantCode()
+        self.tenant_id = tenant.get("id")
+        self.code = tenant.get("tenantCode")
         # gateway_result_checker(result, None)
 
     @classmethod
@@ -58,16 +60,17 @@ class Tenant(BaseSide):
         if tenant is None:
             return cls()
         return cls(
-            description=tenant.getDescription(),
-            tenant_id=tenant.getId(),
-            code=tenant.getTenantCode(),
-            queue=tenant.getQueueId(),
+            description=tenant.get("description"),
+            tenant_id=tenant.get("id"),
+            code=tenant.get("tenantCode"),
+            queue=tenant.get("queueId"),
         )
 
     def update(
-        self, user=configuration.USER_NAME, code=None, queue_id=None, description=None
+        self, user=None, code=None, queue_id=None, description=None
     ) -> None:
         """Update Tenant."""
+        user = user or gateway.get_user_info().get("userName")
         gateway.update_tenant(user, self.tenant_id, code, queue_id, description)
         # TODO: check queue_id and queue_name
         self.queue = str(queue_id)

@@ -135,7 +135,7 @@ def token_alert(auth_token: str) -> None:
             "especially you deploy in public network."
         )
     config = get_configs()
-    if config.get("java_gateway.auth_token") == auth_token:
+    if config.get("api.auth_token") == auth_token:
         logger.warning(
             "Auth token is default token, highly recommend add a token in production, "
             "especially you deploy in public network."
@@ -164,32 +164,12 @@ def get_bool(val: Any) -> bool:
 #  Set or get multiple configs in single time
 configs: YamlParser = get_configs()
 
-# Java Gateway Settings
-JAVA_GATEWAY_ADDRESS = os.environ.get(
-    "PYDS_JAVA_GATEWAY_ADDRESS", configs.get("java_gateway.address")
+# API Settings
+API_BASE_URL = os.environ.get(
+    "PYDS_API_BASE_URL", configs.get("api.base_url")
 )
-JAVA_GATEWAY_PORT = get_int(
-    os.environ.get("PYDS_JAVA_GATEWAY_PORT", configs.get("java_gateway.port"))
-)
-JAVA_GATEWAY_AUTO_CONVERT = get_bool(
-    os.environ.get(
-        "PYDS_JAVA_GATEWAY_AUTO_CONVERT", configs.get("java_gateway.auto_convert")
-    )
-)
-JAVA_GATEWAY_AUTH_TOKEN = os.environ.get(
-    "PYDS_JAVA_GATEWAY_AUTH_TOKEN", configs.get("java_gateway.auth_token")
-)
-
-# User Settings
-USER_NAME = os.environ.get("PYDS_USER_NAME", configs.get("default.user.name"))
-USER_PASSWORD = os.environ.get(
-    "PYDS_USER_PASSWORD", configs.get("default.user.password")
-)
-USER_EMAIL = os.environ.get("PYDS_USER_EMAIL", configs.get("default.user.email"))
-USER_TENANT = os.environ.get("PYDS_USER_TENANT", configs.get("default.user.tenant"))
-USER_PHONE = str(os.environ.get("PYDS_USER_PHONE", configs.get("default.user.phone")))
-USER_STATE = get_int(
-    os.environ.get("PYDS_USER_STATE", configs.get("default.user.state"))
+API_AUTH_TOKEN = os.environ.get(
+    "PYDS_API_AUTH_TOKEN", configs.get("api.auth_token")
 )
 
 # Workflow Settings

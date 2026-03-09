@@ -23,8 +23,8 @@ import warnings
 
 from pydolphinscheduler.constants import TaskType
 from pydolphinscheduler.core.task import BatchTask
-from pydolphinscheduler.exceptions import PyDSJavaGatewayException, PyDSParamException
-from pydolphinscheduler.java_gateway import gateway
+from pydolphinscheduler.exceptions import PyDSRestGatewayException, PyDSParamException
+from pydolphinscheduler.rest_gateway import gateway
 from pydolphinscheduler.models.base import Base
 
 DEPENDENT_ALL_TASK_IN_WORKFLOW = "0"
@@ -189,7 +189,7 @@ class DependentItem(Base):
                 self._code = gateway.get_dependent_info(*self.code_parameter)
                 return self._code
             except Exception:
-                raise PyDSJavaGatewayException("Function get_code_from_gateway error.")
+                raise PyDSRestGatewayException("Function get_code_from_gateway error.")
 
 
 class DependentOperator(Base):

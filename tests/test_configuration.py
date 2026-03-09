@@ -171,9 +171,9 @@ def test_get_configs_build_in():
 @pytest.mark.parametrize(
     "key, val, new_val",
     [
-        ("java_gateway.address", "127.0.0.1", "127.1.1.1"),
-        ("java_gateway.port", 25333, 25555),
-        ("java_gateway.auto_convert", True, False),
+        ("rest_gateway.address", "127.0.0.1", "127.1.1.1"),
+        ("rest_gateway.port", 25333, 25555),
+        ("rest_gateway.auto_convert", True, False),
         ("default.user.name", "userPythonGateway", "editUserPythonGateway"),
         ("default.user.password", "userPythonGateway", "editUserPythonGateway"),
         (

@@ -81,7 +81,7 @@ All environment variables as below, and you could modify their value via `Bash <
 +------------------+------------------------------------+---------------------------------------------------------------------------------------------------------------------+
 | Variable Section | Variable Name                      | description                                                                                                         |
 +==================+====================================+=====================================================================================================================+
-|                  | ``PYDS_JAVA_GATEWAY_AUTH_TOKEN``   | Default Java gateway auth token, should changed to custom value when deploy in public network or in production.     |
+|                  | ``PYDS_API_AUTH_TOKEN``   | Default Java gateway auth token, should changed to custom value when deploy in public network or in production.     |
 +                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
 |                  | ``PYDS_JAVA_GATEWAY_ADDRESS``      | Default Java gateway address, will use its value when it is set.                                                    |
 +                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
@@ -165,35 +165,35 @@ node of the configuration but could get the parent configuration, there are simp
 
    # Get single configuration in the leaf node,
    # The output look like below:
-   # java_gateway.address = 127.0.0.1
-   pydolphinscheduler config --get java_gateway.address
+   # rest_gateway.address = 127.0.0.1
+   pydolphinscheduler config --get rest_gateway.address
 
    # Get multiple configuration in the leaf node,
    # The output look like below:
-   # java_gateway.address = 127.0.0.1
-   # java_gateway.port = 25333
-   pydolphinscheduler config --get java_gateway.address --get java_gateway.port
+   # rest_gateway.address = 127.0.0.1
+   # rest_gateway.port = 25333
+   pydolphinscheduler config --get rest_gateway.address --get rest_gateway.port
 
 
    # Get parent configuration which contain multiple leaf nodes,
    # The output look like below:
-   # java_gateway = ordereddict([('address', '127.0.0.1'), ('port', 25333), ('auto_convert', True)])
-   pydolphinscheduler config --get java_gateway
+   # rest_gateway = ordereddict([('address', '127.0.0.1'), ('port', 25333), ('auto_convert', True)])
+   pydolphinscheduler config --get rest_gateway
 
    # Set single configuration,
    # The output look like below:
    # Set configuration done.
-   pydolphinscheduler config --set java_gateway.address 192.168.1.1
+   pydolphinscheduler config --set rest_gateway.address 192.168.1.1
 
    # Set multiple configuration
    # The output look like below:
    # Set configuration done.
-   pydolphinscheduler config --set java_gateway.address 192.168.1.1 --set java_gateway.port 25334
+   pydolphinscheduler config --set rest_gateway.address 192.168.1.1 --set rest_gateway.port 25334
 
    # Set configuration not in leaf node will fail
    # The output look like below:
    # Raise error.
-   pydolphinscheduler config --set java_gateway 192.168.1.1,25334,True
+   pydolphinscheduler config --set rest_gateway 192.168.1.1,25334,True
 
 For more information about our CLI, you could see document :doc:`cli`.
 

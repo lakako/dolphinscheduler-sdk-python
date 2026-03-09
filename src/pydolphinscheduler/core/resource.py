@@ -20,7 +20,7 @@
 from __future__ import annotations
 
 from pydolphinscheduler.exceptions import PyDSParamException
-from pydolphinscheduler.java_gateway import gateway
+from pydolphinscheduler.rest_gateway import gateway
 from pydolphinscheduler.models import Base
 
 

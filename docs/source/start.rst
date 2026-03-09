@@ -155,7 +155,7 @@ from the API server, you should first change pydolphinscheduler configuration an
 .. code-block:: bash
 
    pydolphinscheduler config --init
-   pydolphinscheduler config --set java_gateway.address <YOUR-API-SERVER-IP-OR-HOSTNAME>
+   pydolphinscheduler config --set rest_gateway.address <YOUR-API-SERVER-IP-OR-HOSTNAME>
    python tutorial.py
 
 .. note::

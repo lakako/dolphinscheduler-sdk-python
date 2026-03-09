@@ -22,7 +22,7 @@ from __future__ import annotations
 from pydolphinscheduler.constants import TaskType
 from pydolphinscheduler.core.task import BatchTask
 from pydolphinscheduler.exceptions import PyDSWorkflowNotAssignException
-from pydolphinscheduler.java_gateway import gateway
+from pydolphinscheduler.rest_gateway import gateway
 
 
 class SubWorkflow(BatchTask):
